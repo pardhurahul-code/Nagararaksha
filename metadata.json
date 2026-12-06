@@ -1,0 +1,6 @@
+{
+  "name": "NAGARARAKSHA — National Civic Traffic Intelligence Network",
+  "description": "India's nationwide AI-powered civic traffic violation reporting Citizen Portal and Government Commissioner Enforcement & Intelligence Portal.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

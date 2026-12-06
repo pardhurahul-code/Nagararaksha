@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nagararaksha
+      POSTGRES_USER: nagararaksha_app
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:-change_me_local_only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  nagararaksha:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      SQL_HOST: postgres
+      SQL_PORT: 5432
+      SQL_DATABASE: nagararaksha
+      SQL_USER: nagararaksha_app
+      SQL_PASSWORD: ${SQL_PASSWORD:-change_me_local_only}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      VITE_GOOGLE_MAPS_API_KEY: ${VITE_GOOGLE_MAPS_API_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      COMMISSIONER_INVITE_CODE: ${COMMISSIONER_INVITE_CODE}
+    volumes:
+      - evidence_uploads:/app/private_uploads
+
+volumes:
+  pgdata:
+  evidence_uploads:
